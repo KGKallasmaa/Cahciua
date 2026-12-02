@@ -91,8 +91,9 @@ const ChatConfigSchema = v.object({
         microsoftGrounding: v.optional(v.object({ apiKey: v.optional(v.string(), '') }), {}),
         jina: v.optional(v.object({ apiKey: v.optional(v.string(), '') }), {}),
         exa: v.optional(v.object({ apiKey: v.optional(v.string(), '') }), {}),
+        keenable: v.optional(v.object({ apiKey: v.optional(v.string(), '') }), {}),
       }), {}),
-      search: v.optional(v.picklist(['tavily', 'microsoft-grounding', 'jina', 'exa'])),
+      search: v.optional(v.picklist(['tavily', 'microsoft-grounding', 'jina', 'exa', 'keenable'])),
       fetch: v.optional(v.picklist(['jina'])),
     }), {}),
   }),
@@ -147,8 +148,9 @@ const ChatOverrideSchema = v.optional(v.partial(v.object({
         microsoftGrounding: v.partial(v.object({ apiKey: v.string() })),
         jina: v.partial(v.object({ apiKey: v.string() })),
         exa: v.partial(v.object({ apiKey: v.string() })),
+        keenable: v.partial(v.object({ apiKey: v.string() })),
       })),
-      search: v.picklist(['tavily', 'microsoft-grounding', 'jina', 'exa']),
+      search: v.picklist(['tavily', 'microsoft-grounding', 'jina', 'exa', 'keenable']),
       fetch: v.picklist(['jina']),
     })),
   })),
@@ -244,7 +246,8 @@ export const resolveChatConfig = (config: Config, chatId: string): ResolvedChatC
     const apiKey = web.search === 'tavily' ? providers.tavily.apiKey
       : web.search === 'microsoft-grounding' ? providers.microsoftGrounding.apiKey
         : web.search === 'jina' ? providers.jina.apiKey
-          : providers.exa.apiKey;
+          : web.search === 'keenable' ? providers.keenable.apiKey
+            : providers.exa.apiKey;
     const providerKey = web.search === 'microsoft-grounding' ? 'microsoftGrounding' : web.search;
     if (!apiKey)
       throw new Error(`Chat ${chatId}: tools.web.providers.${providerKey}.apiKey is required for web.search="${web.search}".`);

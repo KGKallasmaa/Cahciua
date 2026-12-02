@@ -1,5 +1,6 @@
 import { createExaSearcher } from './exa';
 import { createJinaSearcher } from './jina';
+import { createKeenableSearcher } from './keenable';
 import { createMicrosoftGroundingSearcher } from './microsoft-grounding';
 import { createTavilySearcher } from './tavily';
 import type { WebSearchConfig, WebSearcher } from './types';
@@ -16,5 +17,7 @@ export const createWebSearcher = (config: WebSearchConfig): WebSearcher => {
     return createJinaSearcher({ apiKey: config.apiKey });
   case 'exa':
     return createExaSearcher({ apiKey: config.apiKey });
+  case 'keenable':
+    return createKeenableSearcher({ apiKey: config.apiKey });
   }
 };

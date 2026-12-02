@@ -101,7 +101,8 @@ chats:
           microsoftGrounding: { apiKey: "" }
           jina: { apiKey: "" }
           exa: { apiKey: "" }
-        # search: "tavily" # tavily | microsoft-grounding | jina | exa
+          keenable: { apiKey: "" }
+        # search: "tavily" # tavily | microsoft-grounding | jina | exa | keenable
         # fetch: "jina"
 
   # Replace with a Telegram chat ID to enable residency and Driver processing.

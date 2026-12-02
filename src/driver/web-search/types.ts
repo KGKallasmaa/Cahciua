@@ -20,7 +20,7 @@ export interface WebSearcher {
   search: (query: string) => Promise<WebSearchResult>;
 }
 
-export type WebSearchProvider = 'tavily' | 'microsoft-grounding' | 'jina' | 'exa';
+export type WebSearchProvider = 'tavily' | 'microsoft-grounding' | 'jina' | 'exa' | 'keenable';
 
 export interface WebSearchConfig {
   provider: WebSearchProvider;
